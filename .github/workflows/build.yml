@@ -8,8 +8,7 @@ on:
     branches: [ "main", "temp/*" ]
 
 env:
-  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
-  MAVEN_CLI_TESTSHADES_OPTS: "-f testShades/pom.xml --batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
+  MAVEN_CLI_OPTS: &MAVEN_CLI_OPTS "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true -Dmaven.repository.credentialScope=id -Daether.priority.VersionsMetadataGeneratorFactory=NaN -Daether.priority.EnhancedLocalRepositoryManagerFactory=NaN -Daether.syncContext.named.factory=rwlock-local"
   # -Dmaven.repo.local=.m2/repository not needed on github, seems ~/.m2 is supported / expected
   MAVEN_OPTS: "-Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.http.retryHandler.class=standard -Dmaven.wagon.http.retryHandler.count=3 -Dhttps.protocols=TLSv1.2 -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
 
@@ -35,7 +34,7 @@ jobs:
       testString: test
       theMatrix: |
         {
-          "profile": ["Spark41"],
+          "profile": ["Spark41", "Spark42"],
           "scala": ["scala_2.13.18"]
         }
       jdk: 17
@@ -120,14 +119,15 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-      - uses: s-weigand/setup-conda@v1
+      - uses: conda-incubator/setup-miniconda@v4
         with:
-          python-version: '3.10'
+          auto-update-conda: true
+          python-version: '3.14'
       - uses: sparkutils/spark-maven-action@main
         with:
           title: Building site against Spark340
           script: |
-            conda install libgomp=11.2.0 # force the right libs
+            echo conda install libgomp=11.2.0 # force the right libs
             conda install graphviz=2.50.0 # conda is from fatty
 
             echo '#!/bin/bash' > dott
@@ -186,6 +186,7 @@ jobs:
           "scala": ["scala_2.12.10"]
         }  
       jdk: 11
+      mvnCliOpts: *MAVEN_CLI_OPTS
     secrets: inherit
 
   publish_2_12_15_and_13_5:
@@ -198,6 +199,7 @@ jobs:
           "scala": [ "scala_2.12.15", "scala_2.13.5" ]
         }
       jdk: 11
+      mvnCliOpts: *MAVEN_CLI_OPTS
     secrets: inherit
 
   publish_2_12_15:
@@ -210,6 +212,7 @@ jobs:
           "scala": [ "scala_2.12.15" ]
         }
       jdk: 11
+      mvnCliOpts: *MAVEN_CLI_OPTS
     secrets: inherit
 
   publish_2_13_16:
@@ -222,6 +225,7 @@ jobs:
           "scala": [ "scala_2.13.16" ]
         }
       jdk: 17
+      mvnCliOpts: *MAVEN_CLI_OPTS
     secrets: inherit
 
   publish_2_13_18:
@@ -230,10 +234,11 @@ jobs:
     with:
       theMatrix: |
         {
-          "profile": [ "Spark41", "18.3.dbr" ],
+          "profile": [ "Spark41", "Spark42", "18.3.dbr" ],
           "scala": [ "scala_2.13.18",  ]
         }
       jdk: 17
+      mvnCliOpts: *MAVEN_CLI_OPTS
     secrets: inherit
 
   site:

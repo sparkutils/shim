@@ -3,6 +3,12 @@ package com.sparkutils.shim.expressions
 import org.apache.spark.sql.catalyst.expressions.{Expression, HigherOrderFunction, Nondeterministic, LambdaFunction => SLambdaFunction, Unevaluable}
 import org.apache.spark.sql.types.DataType
 
+// DBR 15.4 added nonVolatile, but using Nondeterministic fails on OSS <3.4, keeping separate for easier upgrading
+trait Volatile extends Expression {
+
+  override def nonVolatile: Boolean = false
+}
+
 // DBR 15.4 added nonVolatile
 trait NondeterministicLike extends Nondeterministic {
 
