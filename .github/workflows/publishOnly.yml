@@ -13,11 +13,12 @@ env:
 jobs:
 
   publish_2_12_15_and_13_5:
+    needs: [testBuilds_2_12_15_and_13_5, noTestBuilds_2_12_15_and_13_5]
     uses: sparkutils/building/.github/workflows/publish_build.yml@main
     with:
       theMatrix: |
         {
-          "profile": [ "Spark341" ],
+          "profile": [ "Spark32", "Spark321", "Spark332", "Spark350", "16.4.dbr" ],
           "scala": [ "scala_2.12.15", "scala_2.13.5" ]
         }
       jdk: 11
