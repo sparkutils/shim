@@ -6,31 +6,20 @@ on:
     branches: [ "publishOnly" ]
 
 env:
-  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
-  MAVEN_CLI_TESTSHADES_OPTS: "-f testShades/pom.xml --batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true"
+  MAVEN_CLI_OPTS: &MAVEN_CLI_OPTS "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true -DdeployAtEnd=true -Dmaven.repository.credentialScope=id -Daether.priority.VersionsMetadataGeneratorFactory=NaN -Daether.priority.EnhancedLocalRepositoryManagerFactory=NaN -Daether.syncContext.named.factory=rwlock-local"
   # -Dmaven.repo.local=.m2/repository not needed on github, seems ~/.m2 is supported / expected
   MAVEN_OPTS: "-Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false -Dmaven.wagon.http.retryHandler.class=standard -Dmaven.wagon.http.retryHandler.count=3 -Dhttps.protocols=TLSv1.2 -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
 
 jobs:
 
-  publish_2_12_15:
+  publish_2_12_15_and_13_5:
     uses: sparkutils/building/.github/workflows/publish_build.yml@main
     with:
       theMatrix: |
         {
           "profile": [ "Spark341" ],
-          "scala": [ "scala_2.12.15" ]
+          "scala": [ "scala_2.12.15", "scala_2.13.5" ]
         }
       jdk: 11
-    secrets: inherit
-
-  publish_2_13_5:
-    uses: sparkutils/building/.github/workflows/publish_build.yml@main
-    with:
-      theMatrix: |
-        {
-          "profile": [ "Spark341" ],
-          "scala": [ "scala_2.13.5" ]
-        }
-      jdk: 11
+      mvnCliOpts: *MAVEN_CLI_OPTS
     secrets: inherit
