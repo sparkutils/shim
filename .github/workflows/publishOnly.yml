@@ -13,7 +13,6 @@ env:
 jobs:
 
   publish_2_12_15_and_13_5:
-    needs: [testBuilds_2_12_15_and_13_5, noTestBuilds_2_12_15_and_13_5]
     uses: sparkutils/building/.github/workflows/publish_build.yml@main
     with:
       theMatrix: |
