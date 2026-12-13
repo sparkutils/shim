@@ -1,6 +1,6 @@
 package com.sparkutils.shim.expressions
 
-import org.apache.spark.sql.catalyst.expressions.{HigherOrderFunction, Nondeterministic, Unevaluable}
+import org.apache.spark.sql.catalyst.expressions.{Expression, HigherOrderFunction, Nondeterministic, Unevaluable}
 
 // DBR 15.4 added nonVolatile, but using Nondeterministic fails on OSS <3.4, keeping separate for easier upgrading
 // noop for OSS and 14.3/13.3

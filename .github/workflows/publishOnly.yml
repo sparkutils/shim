@@ -18,8 +18,19 @@ jobs:
     with:
       theMatrix: |
         {
-          "profile": [ "13.3.dbr", "14.3.dbr", "15.4.dbr" ],
+          "profile": [ "Spark341" ],
           "scala": [ "scala_2.12.15" ]
+        }
+      jdk: 11
+    secrets: inherit
+
+  publish_2_13_5:
+    uses: sparkutils/building/.github/workflows/publish_build.yml@main
+    with:
+      theMatrix: |
+        {
+          "profile": [ "Spark341" ],
+          "scala": [ "scala_2.13.5" ]
         }
       jdk: 11
     secrets: inherit
