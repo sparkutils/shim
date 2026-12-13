@@ -1,3 +1,9 @@
+### 0.3.1 <small>13th December, 2026</small>
+
+#25 - Introduce ShimAgnosticUtils that also work with AgnosticEncoder / connect api
+
+#26 - Introduce Volatile trait to correctly disable Databricks code level optimisations  
+
 ### 0.3.0 <small>13th August, 2026</small>
 
 #18 - Spark 4 AgnosticEncoder and Connect support:
